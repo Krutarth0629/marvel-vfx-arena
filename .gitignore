@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Generated captures & private local TLS keys (NEVER commit keys!)
+**/captures/
+marvel-vfx-mobile/certs/
+*.pem
+*.key
+
+# Android / Gradle build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+*.tmp
