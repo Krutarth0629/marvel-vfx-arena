@@ -184,18 +184,26 @@ function resetRound(resetScores = false) {
   state.aiShield = 0;
 }
 
-// ---------- Canvas Resize ----------
+// ---------- Canvas Resize (Portrait & Landscape Auto-Rotate) ----------
 function resizeCanvas() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = Math.max(320, window.innerWidth);
-  const h = Math.max(400, window.innerHeight);
+  const w = Math.max(240, window.innerWidth);
+  const h = Math.max(240, window.innerHeight);
   canvas.width = Math.round(w * dpr);
   canvas.height = Math.round(h * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   state.viewW = w;
   state.viewH = h;
+  // Keep fighter anchors inside viewport cleanly after rotating
+  state.p1.anchor = { x: Math.min(w * 0.45, Math.max(w * 0.12, state.p1.anchor.x || w * 0.25)), y: Math.min(h * 0.8, Math.max(h * 0.2, state.p1.anchor.y || h * 0.45)) };
+  state.p2.anchor = { x: Math.min(w * 0.90, Math.max(w * 0.55, state.p2.anchor.x || w * 0.75)), y: Math.min(h * 0.8, Math.max(h * 0.2, state.p2.anchor.y || h * 0.45)) };
 }
 window.addEventListener("resize", resizeCanvas);
+window.addEventListener("orientationchange", () => {
+  resizeCanvas();
+  setTimeout(resizeCanvas, 150);
+  setTimeout(resizeCanvas, 350);
+});
 resizeCanvas();
 
 // ---------- Camera & MediaPipe Init ----------

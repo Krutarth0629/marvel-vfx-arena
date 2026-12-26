@@ -4,7 +4,7 @@
   "description": "Real-time mobile AR hand-gesture & costume Marvel VFX battle game.",
   "start_url": "./index.html",
   "display": "fullscreen",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#090d16",
   "theme_color": "#0b0f17",
   "icons": [
